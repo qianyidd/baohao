@@ -1,0 +1,23 @@
+name = "baohao"
+main = "src/worker.js"
+compatibility_date = "2024-11-01"
+
+# D1 数据库绑定（变量名必须是 DB）
+# 先执行: npx wrangler d1 create baohao  然后把输出的 database_id 填到下面
+[[d1_databases]]
+binding = "DB"
+database_name = "baohao"
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+
+# 定时任务：每天 UTC 01:00（北京时间 09:00）检查即将到期号码并发送 Telegram 提醒（可选）
+[triggers]
+crons = ["0 1 * * *"]
+
+[vars]
+TIMEZONE = "Asia/Shanghai"   # 服务端计算“今天”所用时区
+REMIND_DAYS = "15"           # 剩余天数 <= 该值时发送提醒
+
+# 以下敏感信息请用 secret 设置，不要写在这里：
+#   npx wrangler secret put PASSWORD       # 网页访问密码（强烈建议设置）
+#   npx wrangler secret put TG_BOT_TOKEN   # 可选：Telegram 机器人 Token
+#   npx wrangler secret put TG_CHAT_ID     # 可选：接收提醒的 Chat ID

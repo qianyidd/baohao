@@ -1,0 +1,14 @@
+{
+  "name": "baohao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "电话号码保号管理 - Cloudflare Workers + D1",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute baohao --remote --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
